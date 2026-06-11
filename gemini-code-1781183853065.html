@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. E's 4th Grade Classroom</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --secondary: #f59e0b;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --bg-light: #f3f4f6;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), #1d4ed8);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: white;
+            position: sticky;
+            top: 0;
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0.5rem 1.5rem;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Main Content Layout */
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Section Cards */
+        section {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        section h2 {
+            color: var(--primary);
+            border-bottom: 3px solid var(--bg-light);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Homework List styles */
+        .homework-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--bg-light);
+        }
+
+        .homework-item:last-child {
+            border-bottom: none;
+        }
+
+        .badge {
+            background-color: var(--secondary);
+            color: white;
+            padding: 0.25rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Video Grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .video-card {
+            background: var(--bg-light);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .video-placeholder {
+            background: #cbd5e1;
+            aspect-ratio: 16 / 9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-weight: bold;
+        }
+
+        /* Important Dates (Sidebar) */
+        .date-list {
+            list-style: none;
+        }
+
+        .date-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.25rem;
+        }
+
+        .date-box {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 0.5rem;
+            border-radius: 6px;
+            min-width: 60px;
+            margin-right: 1rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+            line-height: 1.2;
+        }
+
+        .date-box span {
+            display: block;
+            font-size: 1.2rem;
+        }
+
+        .date-details h4 {
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        .date-details p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 4rem;
+            border-top: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>Mr. E's 4th Grade Classroom</h1>
+        <p>Room 19</p>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="#homework">Homework</a>
+        <a href="#videos">Class Videos</a>
+        <a href="#dates">Important Dates</a>
+        <a href="#contact">Contact Mr. E</a>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container">
+        
+        <!-- Left Main Column (Homework, Videos, Contact) -->
+        <main>
+            <!-- Homework Section -->
+            <section id="homework">
+                <h2>📝 Tonight's Homework</h2>
+                
+                <div class="homework-item">
+                    <span class="badge">Math</span>
+                    <h3>Fractions Worksheet</h3>
+                    <p>Complete problems 1-15 on page 42. Show all your work!</p>
+                </div>
+
+                <div class="homework-item">
+                    <span class="badge" style="background-color: #10b981;">Reading</span>
+                    <h3>Daily Reading Log</h3>
+                    <p>Read for 20 minutes and write a 3-sentence summary in your reading journal.</p>
+                </div>
+            </section>
+
+            <!-- Videos Section -->
+            <section id="videos">
+                <h2>🎥 Classroom Videos & Lessons</h2>
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-placeholder">
+                            <span>[ Math Lesson Video Link ]</span>
+                        </div>
+                        <div class="video-info">
+                            <h3>Introduction to Fractions</h3>
+                            <p>A quick refresher on numerators, denominators, and finding equivalent fractions.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact">
+                <h2>✉️ Contact Mr. E</h2>
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Have a question about homework or an upcoming event? Drop me a message below and I will get back to you as soon as possible!</p>
+                
+                <!-- Notice the action attribute here—we will link this to a free form backend -->
+                <form action="https://formspree.io/f/YOUR_FORM_ID_HERE" method="POST">
+                    <div class="form-group">
+                        <label for="parentName">Your Name</label>
+                        <input type="text" id="parentName" name="name" class="form-control" placeholder="Jane Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="_replyto" class="form-control" placeholder="parent@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentName">Student's Name</label>
+                        <input type="text" id="studentName" name="student_name" class="form-control" placeholder="Billy Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" class="form-control" placeholder="Type your message here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </section>
+        </main>
+
+        <!-- Right Column (Important Dates Sidebar) -->
+        <aside>
+            <section id="dates">
+                <h2>📅 Important Dates</h2>
+                <ul class="date-list">
+                    <li class="date-item">
+                        <div class="date-box">OCT<span>12</span></div>
+                        <div class="date-details">
+                            <h4>Science Quiz</h4>
+                            <p>Topic: The Water Cycle</p>
+                        </div>
+                    </li>
+                    <li class="date-item">
+                        <div class="date-box">OCT<span>16</span></div>
+                        <div class="date-details">
+                            <h4>Field Trip</h4>
+                            <p>Permission slips due by Monday!</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+        </aside>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Mr. E's Classroom - Room 19. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
